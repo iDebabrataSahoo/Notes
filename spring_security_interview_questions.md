@@ -1,10 +1,5 @@
 # Spring Security Interview Questions and Answers
 
-> **Source:** [HowToDoInJava](https://howtodoinjava.com/interview-questions/spring-security-interview-questions/)  
-> **Author:** Lokesh Gupta
-
----
-
 ## Table of Contents
 
 - [Interview Questions on Core Concepts](#interview-questions-on-core-concepts)
@@ -50,7 +45,6 @@
   - [20. How to support multiple password encoders during migrations?](#20-how-to-support-multiple-password-encoders-during-migrations)
   - [21. Best practices for securing a REST-API?](#21-best-practices-for-securing-a-rest-api)
   - [22. How does Spring Security work with Mobile App Security?](#22-how-does-spring-security-work-with-mobile-app-security)
-- [Conclusion](#conclusion)
 
 ---
 
@@ -536,8 +530,3 @@ Spring Security prefix-encodes stored hashes (e.g., `{bcrypt}...` or `{custom}..
 
 Spring Security works seamlessly with mobile apps using stateless token-based authentication (e.g., JWT or OAuth2 bearer tokens). The mobile client authenticates once, receives a token, and supplies the token in the `Authorization: Bearer <token>` header for subsequent requests.
 
----
-
-## Conclusion
-
-This guide covers core concepts, configuration patterns, advanced security features, and real-world practices for Spring Security interview preparation.
