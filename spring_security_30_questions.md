@@ -501,4 +501,7 @@ public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Excepti
 | **CSRF** | Only needed when relying on browser cookie session authentication. Disable for stateless Bearer JWT APIs. |
 
 ---
+
+<img width="1154" height="565" alt="image" src="https://github.com/user-attachments/assets/dc5221a4-4d21-4cbc-b000-14f95b2bb096" />
+
 *Created from YouTube tutorial: ["Master Spring Security Interviews — 30 Questions in One Shot !"](https://www.youtube.com/watch?v=PHge4bdQ7bU)*
