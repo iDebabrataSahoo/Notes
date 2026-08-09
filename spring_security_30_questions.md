@@ -488,20 +488,47 @@ public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Excepti
 ```
 
 ---
-
-## 💡 Top Interview Cheat-Sheet Summary
-
-| Concept | Key Takeaway for Interview |
-| :--- | :--- |
-| **Authentication vs Authorization** | Auth = Identity verification (`401`); Authz = Permission enforcement (`403`). |
-| **`hasRole` vs `hasAuthority`** | `hasRole("ADMIN")` automatically checks for `ROLE_ADMIN`. `hasAuthority` checks exact string. |
-| **JWT** | Compact, stateless, self-contained (`Header.Payload.Signature`). Use RS256 for microservices. |
-| **OAuth 2.0 + PKCE** | Industry standard authorization flow for SPAs/Mobile apps using code challenge & verifier. |
-| **SecurityFilterChain** | Chain of Servlet Filters intercepting requests; configured as a `@Bean` in Spring Boot 3. |
-| **CSRF** | Only needed when relying on browser cookie session authentication. Disable for stateless Bearer JWT APIs. |
-
----
+### Q30. How Spring Security works Internally?
+**Answer:**
 
 <img width="1154" height="565" alt="image" src="https://github.com/user-attachments/assets/dc5221a4-4d21-4cbc-b000-14f95b2bb096" />
+
+## Detailed Step-by-Step Breakdown
+
+### Step 1: Security Filter Chain
+`SecurityFilterChain` is used by `FilterChainProxy` to determine which Spring Security filter instances should be invoked for the current request. 
+
+Spring Security maintains a filter chain where each filter performs a specific role. Each filter attempts to process the request and extract/verify authentication information. For example, `UsernamePasswordAuthenticationFilter` authenticates users by validating a username and password. These filters run in a strict, predefined order due to inter-filter dependencies. When a client sends a request to the server, the application container creates a filter chain to process the incoming `HttpServletRequest` based on the request URI path.
+
+### Step 2: AuthenticationManager
+Once the request passes through the appropriate filter in the chain, it is sent to the `AuthenticationManager`. `AuthenticationManager` is a core interface that provides authentication services to the application. Its primary purpose is to attempt authentication on the passed `Authentication` object and return a fully populated `Authentication` object if successful. 
+
+The `AuthenticationManager` interface defines the contract for authentication but does not perform actual credential checks itself. `ProviderManager` is the default concrete implementation of `AuthenticationManager`.
+
+### Step 3: ProviderManager
+`ProviderManager` handles the authentication orchestration. It operates as a manager that maintains and iterates through a list of configured `AuthenticationProvider` instances to verify whether a user's credentials are valid.
+
+### Step 4: Authentication Providers
+`AuthenticationProvider` implementations work under `ProviderManager`. Each `AuthenticationProvider` performs a specific type of authentication logic:
+- `DaoAuthenticationProvider`: Supports username/password-based authentication.
+- `JwtAuthenticationProvider`: Supports authenticating JWT (JSON Web Tokens).
+
+### Step 5: DaoAuthenticationProvider
+`DaoAuthenticationProvider` is an `AuthenticationProvider` implementation that leverages a `UserDetailsService` and a `PasswordEncoder` to validate username and password credentials.
+
+### Step 6: UserDetailsService
+With the help of `UserDetailsService`, `DaoAuthenticationProvider` retrieves user credentials (username, hashed password, authorities) from the database or user store. If the user is not found, a `UsernameNotFoundException` is thrown; otherwise, a `UserDetails` object is returned to the provider.
+
+### Step 7: UserService / UserDetails Verification
+`DaoAuthenticationProvider` verifies the submitted login credentials against the `UserDetails` object retrieved from the database (using `PasswordEncoder`). If the credentials match and the account is active/valid, it returns a fully authenticated `Authentication` object back to the `ProviderManager`.
+
+### Step 8: Security Filter Receives Authentication
+The `ProviderManager` passes the fully authenticated `Authentication` object back to the invoking security filter. The filter then populates the `SecurityContextHolder`.
+
+### Step 9: SecurityContextHolder
+`SecurityContextHolder` is the central storage where Spring Security holds the details of the currently authenticated principal. Spring Security is agnostic about how the `SecurityContextHolder` is populated—if it contains a valid `Authentication` object, the user is recognized as authenticated for the current thread/session context.
+
+> [!NOTE]
+> Once the `SecurityContextHolder` is populated, subsequent requests within the user's session can access secured API endpoints without requiring credentials to be re-sent on every request.
 
 *Created from YouTube tutorial: ["Master Spring Security Interviews — 30 Questions in One Shot !"](https://www.youtube.com/watch?v=PHge4bdQ7bU)*
