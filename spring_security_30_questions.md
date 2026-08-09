@@ -1,24 +1,7 @@
 # Master Spring Security Interviews — 30 Questions in One Shot
 
 > **Source Video**: [Master Spring Security Interviews — 30 Questions in One Shot !](https://www.youtube.com/watch?v=PHge4bdQ7bU)  
-> **Channel**: The Curious Coder  
-> **Topic**: Spring Security, Spring Boot 3, JWT, OAuth 2.0, Architecture, CSRF, & Authorization  
 
----
-
-## 📌 Video Overview & Timestamps
-
-| Timestamp | Topic Module | Key Focus Areas |
-| :--- | :--- | :--- |
-| **00:00** | **Introduction** | Video overview, target audience & roadmap |
-| **01:06** | **Module 1: Generic Spring Security** | Basics, Defaults, Authentication vs Authorization, Stateful vs Stateless |
-| **08:27** | **Module 2: JWT (JSON Web Token)** | Structure, Statelessness, Signing (HS256 vs RS256), Expiration & Revocation |
-| **14:08** | **Module 3: Authorization** | Roles vs Authorities, `hasRole` vs `hasAuthority`, Method Security (`@PreAuthorize`) |
-| **17:57** | **Module 4: OAuth 2.0 & OIDC** | Roles, Grants, Authorization Code Flow with PKCE, Scopes & State parameter |
-| **24:33** | **Module 5: Spring Security Architecture** | `SecurityFilterChain`, `AuthenticationManager`, `UserDetailsService`, `SecurityContextHolder` |
-| **28:58** | **Module 6: CSRF Protection** | CSRF mechanism, Synchronizer Token Pattern, Spring Security 6 SPA setup |
-
----
 
 ## 🔹 Module 1: Generic Spring Security Questions (01:06)
 
